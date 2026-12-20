@@ -2,10 +2,35 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
-import {defineConfig} from 'vite';
+import {defineConfig, loadEnv} from 'vite';
 
-export default defineConfig(() => {
+export default defineConfig(({mode}) => {
+  const env = loadEnv(mode, process.cwd(), '');
+  const firebaseConfigPath = path.resolve(__dirname, 'firebase-applet-config.json');
+  let fileConfig: Record<string, string> = {};
+  if (fs.existsSync(firebaseConfigPath)) {
+    try {
+      fileConfig = JSON.parse(fs.readFileSync(firebaseConfigPath, 'utf-8')) as Record<string, string>;
+    } catch {
+      fileConfig = {};
+    }
+  }
+
+  const firebaseConfig = {
+    projectId: env.VITE_FIREBASE_PROJECT_ID || fileConfig.projectId || '',
+    appId: env.VITE_FIREBASE_APP_ID || fileConfig.appId || '',
+    apiKey: env.VITE_FIREBASE_API_KEY || fileConfig.apiKey || '',
+    authDomain: env.VITE_FIREBASE_AUTH_DOMAIN || fileConfig.authDomain || '',
+    firestoreDatabaseId: env.VITE_FIREBASE_DATABASE_ID || fileConfig.firestoreDatabaseId || '',
+    storageBucket: env.VITE_FIREBASE_STORAGE_BUCKET || fileConfig.storageBucket || '',
+    messagingSenderId: env.VITE_FIREBASE_MESSAGING_SENDER_ID || fileConfig.messagingSenderId || '',
+    measurementId: env.VITE_FIREBASE_MEASUREMENT_ID || fileConfig.measurementId || '',
+  };
+
   return {
+    define: {
+      __FIREBASE_CONFIG__: JSON.stringify(firebaseConfig),
+    },
     plugins: [
       react(),
       tailwindcss(),
