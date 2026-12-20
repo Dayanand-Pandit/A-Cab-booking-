@@ -1,0 +1,441 @@
+{
+  "entities": {
+    "Vehicle": {
+      "title": "Vehicle",
+      "description": "Fleet vehicle available for passenger cab bookings.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["sedan", "suv", "7-seater"]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "registrationNumber": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 20
+        },
+        "capacity": {
+          "type": "number"
+        },
+        "luggageCapacity": {
+          "type": "number"
+        },
+        "perKmRate": {
+          "type": "number"
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "name",
+        "registrationNumber",
+        "capacity",
+        "luggageCapacity",
+        "perKmRate",
+        "active",
+        "updatedAt"
+      ]
+    },
+    "FareRule": {
+      "title": "FareRule",
+      "description": "Pricing rule table per vehicle class matching the cab booking framework formula.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "enum": ["sedan", "suv", "7-seater"]
+        },
+        "vehicleType": {
+          "type": "string",
+          "enum": ["sedan", "suv", "7-seater"]
+        },
+        "baseFare": {
+          "type": "number"
+        },
+        "perKm": {
+          "type": "number"
+        },
+        "perMinuteWaiting": {
+          "type": "number"
+        },
+        "nightSurcharge": {
+          "type": "number"
+        },
+        "airportFee": {
+          "type": "number"
+        },
+        "minimumFare": {
+          "type": "number"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "vehicleType",
+        "baseFare",
+        "perKm",
+        "perMinuteWaiting",
+        "nightSurcharge",
+        "airportFee",
+        "minimumFare",
+        "updatedAt"
+      ]
+    },
+    "Driver": {
+      "title": "Driver",
+      "description": "Driver roster managed by dispatch admins. Contains PII so reads are strictly admin-only.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "licenseNumber": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 30
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 20,
+          "pattern": "^[+0-9][0-9 -]{6,18}$"
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "licenseNumber",
+        "phone",
+        "active",
+        "updatedAt"
+      ]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated customer profile isolating PII strictly to the owner and admins.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "email",
+        "phone",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "Customer cab reservation containing fare breakdown, schedule, and dispatch lifecycle state.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "referenceCode": {
+          "type": "string",
+          "maxLength": 9,
+          "pattern": "^ML-[A-Z0-9]{6}$"
+        },
+        "customerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "customerPhone": {
+          "type": "string",
+          "maxLength": 20,
+          "pattern": "^[+0-9][0-9 -]{6,18}$"
+        },
+        "vehicleId": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "vehicleName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "vehicleType": {
+          "type": "string",
+          "enum": ["sedan", "suv", "7-seater"]
+        },
+        "driverId": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "driverName": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "driverPhone": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "pickup": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "drop": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "dateKey": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "startMinute": {
+          "type": "number"
+        },
+        "endMinute": {
+          "type": "number"
+        },
+        "pickupTime": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "tripType": {
+          "type": "string",
+          "enum": ["local", "airport", "outstation", "round-trip"]
+        },
+        "estimatedKm": {
+          "type": "number"
+        },
+        "waitingMinutes": {
+          "type": "number"
+        },
+        "fareBreakdown": {
+          "type": "object",
+          "description": "Itemized fare components: base, distance, waiting, nightSurcharge, airportFee, subtotal, minApplied."
+        },
+        "fareEstimate": {
+          "type": "number"
+        },
+        "finalFare": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["confirmed", "driver_assigned", "started", "completed", "cancelled"]
+        },
+        "paymentStatus": {
+          "type": "string",
+          "enum": ["pay_on_arrival", "paid"]
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 280
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "referenceCode",
+        "customerId",
+        "customerName",
+        "customerPhone",
+        "vehicleId",
+        "vehicleName",
+        "vehicleType",
+        "driverId",
+        "driverName",
+        "driverPhone",
+        "pickup",
+        "drop",
+        "dateKey",
+        "startMinute",
+        "endMinute",
+        "pickupTime",
+        "tripType",
+        "estimatedKm",
+        "waitingMinutes",
+        "fareBreakdown",
+        "fareEstimate",
+        "finalFare",
+        "status",
+        "paymentStatus",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SlotLock": {
+      "title": "SlotLock",
+      "description": "Anonymous non-PII vehicle schedule reservation used for 30-minute overlap buffer checks.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "vehicleId": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "dateKey": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "startMinute": {
+          "type": "number"
+        },
+        "endMinute": {
+          "type": "number"
+        },
+        "bufferMinutes": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "released"]
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "vehicleId",
+        "dateKey",
+        "startMinute",
+        "endMinute",
+        "bufferMinutes",
+        "status",
+        "updatedAt"
+      ]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Registry of UIDs granted dispatch admin privileges.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/vehicles/{vehicleId}": {
+      "schema": { "$ref": "#/entities/Vehicle" },
+      "description": "Publicly readable cab fleet catalog; write access restricted to admins."
+    },
+    "/fareRules/{ruleId}": {
+      "schema": { "$ref": "#/entities/FareRule" },
+      "description": "Publicly readable fare rule tables per vehicle class; write access restricted to admins."
+    },
+    "/drivers/{driverId}": {
+      "schema": { "$ref": "#/entities/Driver" },
+      "description": "Admin-only driver roster containing license and phone PII."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Customer profile records containing PII; restricted strictly to owner or admin."
+    },
+    "/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/Booking" },
+      "description": "Customer cab bookings; owner can read own and cancel before started, admin manages lifecycle."
+    },
+    "/slotLocks/{lockId}": {
+      "schema": { "$ref": "#/entities/SlotLock" },
+      "description": "Zero-PII occupancy locks with 30-minute turnaround buffer for open slot queries."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Dispatch admin role registry."
+    }
+  }
+}

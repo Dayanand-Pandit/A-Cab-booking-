@@ -1,0 +1,6 @@
+{
+  "name": "Metroline",
+  "description": "Minimalist Swiss-grid cab booking platform with live fare estimation, 30-minute vehicle turnaround checks, instant pay-on-arrival confirmation, My Bookings, and an admin dispatch console.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
